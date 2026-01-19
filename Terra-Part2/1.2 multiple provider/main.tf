@@ -3,7 +3,7 @@ terraform {
   required_providers {
     aws = {
       source = "hashicorp/aws"
-      version = "~> 4.0"
+      version = "~> 5.0"
     }
   }
 }
@@ -32,5 +32,22 @@ resource "aws_vpc" "my-vpc-2" {
   provider   = aws.sing
   tags = {
     "Name" = "terra-vpc-singapore"
+  }
+}
+
+resource "aws_s3_bucket" "madhan-s3" {
+  bucket = "madhan-19-01-2026-bucket"
+
+  tags = {
+    Name        = "My bucket"
+  }
+}
+
+resource "aws_s3_bucket" "madhan-s3-sing" {
+  bucket   = "madhan-sing-19-01-2026-bucket"
+  provider = aws.sing
+
+  tags = {
+    Name        = "My bucket Singapore"
   }
 }
